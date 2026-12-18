@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026开运城市能量测试 · CITY ATLAS</title>
+<style>
+:root {
+  --bg: #f6f2eb;
+  --bg2: #efe7db;
+  --card: #ffffff;
+  --ink: #23201c;
+  --muted: #7a7266;
+  --accent: #c8553d;
+  --accent2: #e08e45;
+  --line: #e5ded2;
+  --green: #3e6b5c;
+  --blue: #3b607c;
+  --radius: 20px;
+  --shadow: 0 12px 32px rgba(40,30,20,.08);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+body { background-image: radial-gradient(#d9cebd 0.8px, transparent 0.8px); background-size: 22px 22px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+.hide { display: none !important; }
+
+/* 顶部提示 */
+.topbar { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(246,242,235,.86); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.brand-dot { width: 22px; height: 22px; border-radius: 7px; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 11px; margin-right: 8px; }
+.topbar b { color: var(--ink); font-size: 13px; }
+
+/* 首屏 */
+.hero { padding: 28px 0 12px; }
+.eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 11px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+.hero h1 { font-size: 32px; line-height: 1.25; margin: 12px 0 10px; letter-spacing: -.5px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+
+/* 首屏开始按钮 */
+.hero-cta { margin: 14px 0 18px; text-align: center; }
+.hero-cta .btn { max-width: 100%; }
+.hero-cta .mini { display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 20px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; }
+.stat b { display: block; font-size: 17px; color: var(--ink); }
+.stat span { font-size: 10px; color: var(--muted); }
+
+/* 坐标轮播 */
+.coord-card { background: linear-gradient(135deg, #23201c, #3b342d); color: #f8f3eb; border-radius: var(--radius); padding: 20px; margin: 16px 0 22px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.coord-card:after { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; border-radius: 50%; background: rgba(224,142,69,.18); }
+.coord-top { font-size: 11px; color: #cbbfae; letter-spacing: 1px; display: flex; justify-content: space-between; }
+.coord-city { font-size: 26px; font-weight: 800; margin: 6px 0 2px; }
+.coord-desc { font-size: 13px; color: #d8cdbd; }
+
+/* 通用区块 */
+.section { margin: 26px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+.section-head h2 { margin: 0; font-size: 19px; }
+.section-head span { font-size: 11px; color: var(--muted); }
+
+/* 城市板块 */
+.blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.block { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.block h3 { margin: 0 0 6px; font-size: 14px; }
+.block p { margin: 0; font-size: 11px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tag { font-size: 10px; background: var(--bg2); padding: 3px 7px; border-radius: 99px; color: #5a5348; }
+.city-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
+.city-scroll::-webkit-scrollbar { display: none; }
+.city-pill { flex: 0 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 12px; }
+.city-pill b { display: block; font-size: 13px; }
+.city-pill small { color: var(--muted); font-size: 10px; }
+
+/* 维度 */
+.dims { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dim { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.dim .no { font-size: 10px; color: var(--accent); font-weight: 700; }
+.dim h4 { margin: 2px 0 4px; font-size: 14px; }
+.dim p { margin: 0; font-size: 11px; color: var(--muted); }
+
+/* 报告内容介绍 */
+.feature-list { display: grid; gap: 10px; }
+.feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; gap: 12px; }
+.feature .num { font-size: 12px; font-weight: 800; color: var(--accent); flex: 0 0 24px; }
+.feature h4 { margin: 0 0 4px; font-size: 14px; }
+.feature p { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* CTA */
+.cta { background: linear-gradient(135deg, #23201c, #4a3b2c); color: #fff; border-radius: 24px; padding: 26px 20px; text-align: center; margin: 26px 0; box-shadow: var(--shadow); }
+.cta h2 { margin: 0 0 8px; font-size: 21px; }
+.cta p { margin: 0 0 18px; font-size: 13px; color: #d6cabb; }
+.btn { display: inline-block; width: 100%; max-width: 340px; border: 0; border-radius: 14px; padding: 15px 18px; font-size: 16px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); cursor: pointer; box-shadow: 0 10px 24px rgba(200,85,61,.35); }
+.btn:active { transform: translateY(1px); }
+.cta .mini { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 11px; color: #bfb3a3; flex-wrap: wrap; }
+
+/* 答题页 */
+.quiz-top { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+.quiz-top .qinfo { font-size: 12px; color: var(--muted); }
+.quiz-top .qcount { background: var(--ink); color: #fff; border-radius: 99px; padding: 5px 12px; font-size: 12px; font-weight: 700; }
+.progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+.progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s; }
+.dim-label { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; }
+.dim-label b { font-size: 13px; }
+.qcard { background: var(--card); border-radius: var(--radius); padding: 20px 16px; box-shadow: var(--shadow); }
+.qcard .qno { font-size: 11px; color: var(--accent); letter-spacing: 1px; font-weight: 700; }
+.qcard h3 { margin: 8px 0 16px; font-size: 20px; line-height: 1.4; }
+.opt { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; cursor: pointer; transition: all .15s; background: #fff; }
+.opt:hover { border-color: #d3b79b; }
+.opt.selected { border-color: var(--ink); background: #fbf8f2; box-shadow: inset 0 0 0 1px var(--ink); }
+.opt .key { flex: 0 0 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); }
+.opt.selected .key { background: var(--ink); color: #fff; border-color: var(--ink); }
+.opt .txt { font-size: 14px; padding-top: 1px; }
+.quiz-nav { display: flex; gap: 10px; margin-top: 16px; }
+.btn-ghost { flex: 1; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 14px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn-primary { flex: 2; border: 0; background: var(--ink); color: #fff; border-radius: 14px; padding: 13px; font-size: 14px; font-weight: 800; cursor: pointer; }
+.btn-primary:disabled { opacity: .4; }
+
+/* 结果页 */
+.result-hero { background: linear-gradient(135deg, #23201c, #4b3a2b); color: #fff; border-radius: 24px; padding: 22px; margin: 14px 0 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.result-hero:before { content: "BOARDING PASS"; position: absolute; right: 12px; top: 12px; font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,.35); }
+.result-hero .sub { font-size: 11px; color: #d5c8b8; letter-spacing: 1px; }
+.result-hero h2 { margin: 6px 0 4px; font-size: 30px; }
+.result-hero .tagline { font-size: 13px; color: #e6dbcc; }
+.result-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.result-meta div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 9px; text-align: center; }
+.result-meta b { display: block; font-size: 14px; }
+.result-meta span { font-size: 10px; color: #cbbfaf; }
+
+.report-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.report-card h3 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.report-card h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.rank-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.rank-row .name { flex: 0 0 64px; font-weight: 700; }
+.rank-row .bar { flex: 1; height: 8px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
+.rank-row .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.rank-row .pct { flex: 0 0 42px; text-align: right; font-size: 12px; color: var(--muted); }
+
+.radar-wrap { display: flex; justify-content: center; padding: 6px 0; }
+canvas#radar { width: 280px; height: 280px; max-width: 100%; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kv { background: var(--bg); border-radius: 12px; padding: 10px; }
+.kv b { display: block; font-size: 12px; color: var(--ink); }
+.kv span { font-size: 11px; color: var(--muted); }
+
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.swatch { width: 44px; height: 44px; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+
+.guide-list { list-style: none; margin: 0; padding: 0; }
+.guide-list li { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.guide-list li:last-child { border-bottom: 0; }
+.guide-list b { flex: 0 0 68px; color: var(--muted); font-weight: 600; }
+
+.disclaimer { font-size: 10px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6; }
+.footer-actions { display: flex; gap: 10px; margin-top: 16px; }
+
+/* 2027搞钱建议 */
+.money-tips { margin-top: 4px; }
+.money-lead { font-size: 13px; color: var(--ink); background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 12px; margin-bottom: 10px; }
+.money-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.money-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.money-item b { display: block; font-size: 12px; color: var(--accent); margin-bottom: 3px; }
+.money-item span { font-size: 11px; color: var(--muted); line-height: 1.4; display: block; }
+
+/* 保存弹层 */
+.save-mask { position: fixed; inset: 0; z-index: 99; background: rgba(0,0,0,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+.save-mask .save-img { max-width: 92vw; max-height: 78vh; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.4); background: #fff; }
+.save-mask .save-tip { color: #fff; font-size: 13px; margin-top: 12px; text-align: center; line-height: 1.6; }
+.save-mask .save-close { margin-top: 14px; border: 0; border-radius: 12px; padding: 10px 22px; background: #fff; color: #23201c; font-weight: 800; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><span class="brand-dot">城</span><b>CITY ATLAS</b> · 2026开运版</div>
+  <div>24 CITIES · 8 DIMENSIONS</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= 落地页 ================= -->
+  <section id="landing">
+    <div class="hero">
+      <div class="eyebrow">2026 NEW YEAR · ENERGY ATLAS</div>
+      <h1>找到与你同频的<br><em>开运之城</em></h1>
+      <p class="lead">从晨间通勤的步调、一碗滚烫的街头烟火，到周末看向山海或书店的方向。回答 25 个生活直觉，把你的性格偏好翻译成一张 24 座中国城市的能量航图。</p>
+
+      <div class="hero-cta">
+        <button class="btn" id="startBtnTop">开始测试 · 25题</button>
+        <div class="mini"><span>隐私保护</span><span>8维加权算法</span><span>支持 A/B/C/D 快捷键</span></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>25题</b><span>测评题目</span></div>
+        <div class="stat"><b>8维</b><span>生活维度</span></div>
+        <div class="stat"><b>24城</b><span>收录城市</span></div>
+        <div class="stat"><b>4–6分</b><span>预计用时</span></div>
+      </div>
+    </div>
+
+    <div class="coord-card" id="coordCard">
+      <div class="coord-top"><span id="coordCoords">31.23°N · 121.47°E</span><span id="coordType">一线都会</span></div>
+      <div class="coord-city" id="coordCity">上海 SHANGHAI</div>
+      <div class="coord-desc" id="coordDesc">梧桐光影与外滩摩登，精致高效的国际会客厅</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>城市地理图谱</h2><span>四大气质板块 · 24城</span></div>
+      <div class="blocks">
+        <div class="block">
+          <h3>一线都会</h3>
+          <p>效率、机会与摩登天际线</p>
+          <div class="tags"><span class="tag">上海</span><span class="tag">北京</span><span class="tag">深圳</span><span class="tag">广州</span></div>
+        </div>
+        <div class="block">
+          <h3>新锐烟火</h3>
+          <p>热辣江湖与夜生活能量</p>
+          <div class="tags"><span class="tag">成都</span><span class="tag">重庆</span><span class="tag">长沙</span><span class="tag">西安</span><span class="tag">武汉</span><span class="tag">郑州</span></div>
+        </div>
+        <div class="block">
+          <h3>山海慢活</h3>
+          <p>有风有海，日子慢慢过</p>
+          <div class="tags"><span class="tag">大理</span><span class="tag">昆明</span><span class="tag">青岛</span><span class="tag">厦门</span><span class="tag">三亚</span><span class="tag">苏州</span><span class="tag">杭州</span></div>
+        </div>
+        <div class="block">
+          <h3>文艺硬核</h3>
+          <p>历史肌理与精神栖息地</p>
+          <div class="tags"><span class="tag">南京</span><span class="tag">宁波</span><span class="tag">福州</span><span class="tag">合肥</span><span class="tag">天津</span><span class="tag">哈尔滨</span><span class="tag">沈阳</span></div>
+        </div>
+      </div>
+      <div class="city-scroll" style="margin-top:12px" id="cityScroll"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>8项生活维度</h2><span>精准刻画你的城市场景</span></div>
+      <div class="dims">
+        <div class="dim"><div class="no">01</div><h4>生活节奏</h4><p>日常效率、通勤容忍度与休假步调</p></div>
+        <div class="dim"><div class="no">02</div><h4>能量补给</h4><p>山海充电、烟火回血或都市充能</p></div>
+        <div class="dim"><div class="no">03</div><h4>城市氛围</h4><p>历史底蕴、摩登文艺与潮流现场</p></div>
+        <div class="dim"><div class="no">04</div><h4>美食倾向</h4><p>热辣江湖、鲜甜清淡与宵夜习惯</p></div>
+        <div class="dim"><div class="no">05</div><h4>社交风格</h4><p>热烈外向、熟人深聊与边界独处</p></div>
+        <div class="dim"><div class="no">06</div><h4>职业追求</h4><p>大厂进取、自由平衡与稳定人情</p></div>
+        <div class="dim"><div class="no">07</div><h4>自然环境</h4><p>山川高原、海滨水乡与四季分明</p></div>
+        <div class="dim"><div class="no">08</div><h4>新年开运</h4><p>色彩直觉、幸运食物与开运方位</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>完成测试后，你将收获</h2><span>深度开运城市档案</span></div>
+      <div class="feature-list">
+        <div class="feature"><div class="num">01</div><div><h4>专属开运登机牌 & 24城排行</h4><p>揭晓你的第一灵魂城市契合度，同时浏览 Top 6 备选城市与全部 24 城榜单，支持保存纪念海报。</p></div></div>
+        <div class="feature"><div class="num">02</div><div><h4>8维偏好雷达 & 能量体质画像</h4><p>直观可视化你的 8 项生活取向、核心性格标签与新年能量契合度，看见自己的隐藏生活渴望。</p></div></div>
+        <div class="feature"><div class="num">03</div><div><h4>2026开运色 & 幸运物</h4><p>根据你的色彩与感官直觉，匹配专属开运颜色、幸运食物、开运场景与一句新年能量建议。</p></div></div>
+        <div class="feature"><div class="num">04</div><div><h4>食住行游 · 职场与安居全攻略</h4><p>涵盖地道必吃、最佳时节、租房开销、优势产业、平均薪资、交通便利度与当地人的真实小贴士。</p></div></div>
+        <div class="feature"><div class="num">05</div><div><h4>2027 搞钱运势建议</h4><p>结合你的节奏与职业偏好，给出新一年的搞钱方向、避坑提醒与行动关键词。</p></div></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>准备好领取你的<br>专属开运登机牌了吗？</h2>
+      <p>只需 4–6 分钟，跟随第一直觉作答，结果保存在本页面中，可随时截图保存。</p>
+      <button class="btn" id="startBtn">开始测试 · 25题</button>
+      <div class="mini"><span>隐私保护</span><span>8维加权算法</span><span>支持 A/B/C/D 快捷键</span></div>
+    </div>
+    <div class="disclaimer">结果仅供娱乐与生活探索参考，不构成任何现实决策依据。</div>
+  </section>
+
+  <!-- ================= 答题页 ================= -->
+  <section id="quiz" class="hide">
+    <div class="quiz-top">
+      <div class="qinfo" id="quizDimInfo">维度 · 生活节奏</div>
+      <div class="qcount" id="quizCount">01 / 25</div>
+    </div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="dim-label"><b id="dimTitle">生活节奏</b><span id="dimHint">快节奏拼搏 ↔ 松弛慢生活</span></div>
+
+    <div class="qcard">
+      <div class="qno" id="qNo">QUESTION 01</div>
+      <h3 id="qText">题目加载中...</h3>
+      <div id="options"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-ghost" id="prevBtn">上一题</button>
+      <button class="btn-primary" id="nextBtn" disabled>下一题</button>
+    </div>
+    <div class="disclaimer">支持键盘 A / B / C / D 快捷作答</div>
+  </section>
+
+  <!-- ================= 结果页 ================= -->
+  <section id="result" class="hide">
+    <div id="captureArea">
+      <div class="result-hero">
+        <div class="sub">BOARDING PASS · 2026 开运城市</div>
+        <h2 id="resCity">上海</h2>
+        <div class="tagline" id="resTagline">梧桐光影与外滩摩登</div>
+        <div class="result-meta">
+          <div><b id="resFit">96%</b><span>城市契合度</span></div>
+          <div><b id="resBody">都市冲刺体</b><span>能量体质</span></div>
+          <div><b id="resColor">焦糖橘</b><span>开运颜色</span></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="dot"></span>Top 6 灵魂城市排行</h3>
+        <div id="rankList"></div>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="dot"></span>8维偏好雷达</h3>
+        <div class="radar-wrap"><canvas id="radar" width="560" height="560"></canvas></div>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="dot"></span>2026 开运色与幸运物</h3>
+        <div class="swatches" id="swatches"></div>
+        <div class="kv-grid" style="margin-top:12px">
+          <div class="kv"><b id="luckyFood">热汤面</b><span>幸运食物</span></div>
+          <div class="kv"><b id="luckyScene">逛老城区菜市场</b><span>开运场景</span></div>
+          <div class="kv"><b id="luckyDirection">东南方向</b><span>开运方位</span></div>
+          <div class="kv"><b id="luckyTip">多晒太阳，少熬夜</b><span>能量建议</span></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="dot"></span>城市食住行游全攻略</h3>
+        <ul class="guide-list" id="guideList"></ul>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="dot"></span>全部 24 城契合度榜单</h3>
+        <div id="allRankList"></div>
+      </div>
+
+      <div class="report-card money-tips">
+        <h3><span class="dot"></span>2027 搞钱运势建议</h3>
+        <div class="money-lead" id="moneyLead">你的搞钱关键词是：稳住节奏，小步快跑。</div>
+        <div class="money-grid">
+          <div class="money-item"><b>搞钱方向</b><span id="moneyDir">技能变现 / 副业试水</span></div>
+          <div class="money-item"><b>避坑提醒</b><span id="moneyRisk">别同时铺太多摊子</span></div>
+          <div class="money-item"><b>行动关键词</b><span id="moneyAction">先跑通小闭环</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-ghost" id="restartBtn">重新测试</button>
+      <button class="btn-primary" id="saveBtn">保存登机牌长图</button>
+    </div>
+    <div class="disclaimer">本报告基于生活偏好加权匹配，仅供娱乐与自我探索参考，不构成任何现实决策依据。<br>建议保存长图后分享给朋友一起测。</div>
+  </section>
+
+</div>
+
+<!-- 保存弹层 -->
+<div class="save-mask hide" id="saveMask">
+  <img class="save-img" id="saveImg" alt="开运登机牌长图">
+  <div class="save-tip" id="saveTip">长按图片保存到相册，或点击下方按钮关闭</div>
+  <button class="save-close" id="saveClose">关闭</button>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const DIMS = [
+  { id:'pace', name:'生活节奏', hint:'快节奏拼搏 ↔ 松弛慢生活' },
+  { id:'energy', name:'能量补给', hint:'都市充能 ↔ 山海慢充' },
+  { id:'vibe', name:'城市氛围', hint:'历史底蕴 ↔ 摩登文艺' },
+  { id:'food', name:'美食倾向', hint:'热辣江湖 ↔ 鲜甜清淡' },
+  { id:'social', name:'社交风格', hint:'热烈外向 ↔ 边界独处' },
+  { id:'career', name:'职业追求', hint:'大厂进取 ↔ 自由平衡' },
+  { id:'nature', name:'自然环境', hint:'海滨山川 ↔ 烟火古镇' },
+  { id:'luck', name:'新年开运', hint:'色彩直觉 ↔ 能量方位' }
+];
+
+const QUESTIONS = [
+  { d:'pace', q:'你理想的通勤时间是？', o:[
+    ['15分钟以内，走路或骑车', -2],
+    ['30分钟左右，地铁有座就行', -1],
+    ['40分钟以上也能接受，只要城市够精彩', 2],
+    ['无所谓，可以远程办公', 1]
+  ]},
+  { d:'pace', q:'面对新一年的节奏，你更想？', o:[
+    ['列计划表，冲一把', 2],
+    ['先躺平几天再说', -2],
+    ['边走边看，不设限', 0],
+    ['换个环境重新开始', 1]
+  ]},
+  { d:'pace', q:'你理想的周末早晨是？', o:[
+    ['闹钟一响就起，出门办事', 2],
+    ['从容准备，在家吃完早餐', -1],
+    ['睡到自然醒，不赶时间', -2],
+    ['早起去公园或菜市场逛逛', 0]
+  ]},
+  { d:'energy', q:'过年放假第一天，你最想怎么回血？', o:[
+    ['去大城市逛展看演出', 2],
+    ['找个海边小城吹风', -1],
+    ['约朋友通宵聚会', 1],
+    ['去古镇喝茶发呆', -2]
+  ]},
+  { d:'energy', q:'心情低落时，最能治愈你的是？', o:[
+    ['热闹的街头人群', 2],
+    ['一碗热腾腾的当地小吃', 1],
+    ['看海 / 看山 / 看云', -2],
+    ['安静的书店或咖啡馆', -1]
+  ]},
+  { d:'energy', q:'如果城市有温度，你更喜欢？', o:[
+    ['热烈滚烫', 2],
+    ['温润如玉', -1],
+    ['清爽明亮', -2],
+    ['冷峻摩登', 1]
+  ]},
+  { d:'vibe', q:'你更喜欢哪种街区？', o:[
+    ['老城巷弄，有历史肌理', -2],
+    ['梧桐区，安静有审美', -1],
+    ['潮流商圈，新店不断', 2],
+    ['艺术园区，展览和现场', 1]
+  ]},
+  { d:'vibe', q:'周末你更愿意去哪？', o:[
+    ['博物馆 / 老建筑', -2],
+    ['咖啡馆 / 独立书店', -1],
+    ['演唱会 / 音乐节', 2],
+    ['市集 / 快闪店', 1]
+  ]},
+  { d:'vibe', q:'拍照时你最爱拍？', o:[
+    ['建筑和展览', 1],
+    ['街头烟火和美食', 2],
+    ['山海大景', -2],
+    ['花花草草和猫狗', -1]
+  ]},
+  { d:'food', q:'冬天你最想吃？', o:[
+    ['麻辣火锅，越辣越爽', 2],
+    ['清淡汤面，暖胃', -2],
+    ['烧烤夜市，烟火气', 1],
+    ['精致早茶 / 甜品', -1]
+  ]},
+  { d:'food', q:'宵夜对你来说？', o:[
+    ['灵魂刚需，越夜越热闹', 2],
+    ['偶尔来一顿', 0],
+    ['基本不吃，怕胖', -2],
+    ['更爱一杯热牛奶', -1]
+  ]},
+  { d:'food', q:'你更愿意为美食排队吗？', o:[
+    ['愿意，网红店也要打卡', 1],
+    ['只排本地人推荐的老店', 2],
+    ['不太愿意，就近解决', -1],
+    ['更喜欢自己做饭', -2]
+  ]},
+  { d:'social', q:'过年亲戚问工资，你通常？', o:[
+    ['打哈哈糊弄过去', 0],
+    ['直接说“够花”', -1],
+    ['反问对方孩子成绩', 1],
+    ['躲进厨房或借口溜走', -2]
+  ]},
+  { d:'social', q:'你的社交电量更接近？', o:[
+    ['和熟人能聊通宵', 2],
+    ['聚会两小时就想回家', -2],
+    ['看心情，来去自如', 0],
+    ['更喜欢一对一深聊', -1]
+  ]},
+  { d:'social', q:'新朋友认识你的方式是？', o:[
+    ['我主动破冰', 2],
+    ['等对方先开口', -2],
+    ['靠共同爱好', -1],
+    ['饭局酒桌熟起来', 1]
+  ]},
+  { d:'career', q:'工作上你更看重？', o:[
+    ['行业上限和薪资', 2],
+    ['工作生活平衡', -2],
+    ['自由度和创意空间', 0],
+    ['稳定和人情味', -1]
+  ]},
+  { d:'career', q:'如果能换城市工作，你更看重？', o:[
+    ['大厂和机会密度', 2],
+    ['生活成本和松弛感', -2],
+    ['行业土壤和同行', 1],
+    ['离家近、熟人社会', -1]
+  ]},
+  { d:'career', q:'你理想的下班后两小时？', o:[
+    ['健身 / 学新技能', 2],
+    ['和朋友吃宵夜', 1],
+    ['看剧放空', -1],
+    ['散步逛夜市', -2]
+  ]},
+  { d:'nature', q:'免费送你一张车票，你选？', o:[
+    ['有海风的小城', -1],
+    ['烟火气浓的老城', -2],
+    ['节奏快的大都市', 2],
+    ['有雪山 / 高原的地方', 0]
+  ]},
+  { d:'nature', q:'你更喜欢哪种天气？', o:[
+    ['四季分明，有雪有晴', -1],
+    ['常年温润，花开不断', -2],
+    ['阳光充足，干燥清爽', 1],
+    ['雨天多也没关系', 0]
+  ]},
+  { d:'nature', q:'你更愿意把假期花在？', o:[
+    ['走街串巷找老味道', -2],
+    ['打卡潮流新地标', 2],
+    ['泡温泉 / 做SPA', -1],
+    ['露营看星星', 0]
+  ]},
+  { d:'luck', q:'新年第一件想买的东西是？', o:[
+    ['暖色毛衣 / 围巾', 2],
+    ['木质调香薰', -1],
+    ['亮色运动装备', 1],
+    ['好看的餐具 / 杯子', -2]
+  ]},
+  { d:'luck', q:'选窗帘，你更容易被哪个颜色吸引？', o:[
+    ['焦糖橘 / 暖棕', 2],
+    ['雾霾蓝 / 海盐白', -2],
+    ['松石绿 / 草木绿', 0],
+    ['奶油黄 / 米白', -1]
+  ]},
+  { d:'luck', q:'如果给新年选一个味道？', o:[
+    ['烤红薯 / 热奶茶', 1],
+    ['海风咸味', -2],
+    ['雨后青草', 0],
+    ['咖啡 / 木质香', -1]
+  ]},
+  { d:'pace', q:'2026年，你最想实现的是？', o:[
+    ['搞钱存钱，往上冲', 2],
+    ['换个城市生活', 1],
+    ['身体变好，心态稳', -1],
+    ['感情顺遂，有人陪', -2]
+  ]}
+];
+
+const CITIES = [
+  { name:'上海', en:'SHANGHAI', coords:'31.23°N · 121.47°E', type:'一线都会', desc:'梧桐光影与外滩摩登，精致高效的国际会客厅', v:{pace:2,energy:1,vibe:1,food:-1,social:1,career:2,nature:-1,luck:1}, color:'雾霾蓝', colorHex:'#6f8fa6', food:'生煎+咖啡', scene:'外滩夜跑', dir:'东方', tip:'精致生活也要给自己留白', eats:'生煎、本帮菜、咖啡', season:'春秋', rent:'6000–9000/月', industry:'金融/互联网/创意', salary:'12k–25k', traffic:'地铁极便利', localTip:'别只看网红店，梧桐区小马路更好逛' },
+  { name:'北京', en:'BEIJING', coords:'39.90°N · 116.40°E', type:'一线都会', desc:'皇城根下的江湖气，宏大与胡同并存', v:{pace:1,energy:1,vibe:-1,food:1,social:1,career:2,nature:-1,luck:0}, color:'宫墙红', colorHex:'#9e3b32', food:'铜锅涮肉', scene:'胡同散步', dir:'北方', tip:'慢一点，北京不是只有冲刺', eats:'烤鸭、涮肉、炸酱面', season:'秋', rent:'5500–9000/月', industry:'科技/文化/金融', salary:'12k–25k', traffic:'地铁发达但通勤长', localTip:'胡同里的小馆子比商场更有味道' },
+  { name:'深圳', en:'SHENZHEN', coords:'22.54°N · 114.06°E', type:'一线都会', desc:'年轻、务实、不废话的搞钱之城', v:{pace:2,energy:2,vibe:1,food:0,social:0,career:2,nature:0,luck:1}, color:'海盐白', colorHex:'#dfe8ec', food:'潮汕牛肉锅', scene:'海边骑行', dir:'南方', tip:'搞钱之外，记得去海边吹风', eats:'潮汕菜、椰子鸡、茶餐厅', season:'秋冬', rent:'4500–8000/月', industry:'科技/硬件/跨境', salary:'12k–25k', traffic:'地铁便利', localTip:'周末去南山、盐田，别只待在科技园' },
+  { name:'广州', en:'GUANGZHOU', coords:'23.13°N · 113.26°E', type:'一线都会', desc:'烟火与松弛并存，早茶里的生活哲学', v:{pace:0,energy:1,vibe:-1,food:1,social:1,career:1,nature:-1,luck:0}, color:'奶油黄', colorHex:'#f2dfb2', food:'早茶虾饺', scene:'老街茶楼', dir:'南方', tip:'不必绷太紧，松弛也是生产力', eats:'早茶、烧腊、糖水', season:'秋冬', rent:'3500–6500/月', industry:'商贸/互联网/文创', salary:'10k–20k', traffic:'地铁便利', localTip:'老城区比CBD更有广味' },
+  { name:'杭州', en:'HANGZHOU', coords:'30.27°N · 120.15°E', type:'山海慢活', desc:'西湖温柔与互联网速度并存', v:{pace:1,energy:0,vibe:0,food:-1,social:0,career:2,nature:1,luck:1}, color:'松石绿', colorHex:'#6fa391', food:'片儿川', scene:'西湖边散步', dir:'东方', tip:'在快与慢之间找到自己的速度', eats:'片儿川、龙井虾仁、甜品', season:'春/秋', rent:'4500–8000/月', industry:'电商/互联网/文创', salary:'12k–22k', traffic:'地铁+骑行', localTip:'西湖人多，去杨公堤、九溪更舒服' },
+  { name:'成都', en:'CHENGDU', coords:'30.57°N · 104.07°E', type:'新锐烟火', desc:'火锅、茶馆与慢生活，来了就不想走', v:{pace:-2,energy:1,vibe:0,food:2,social:2,career:0,nature:0,luck:1}, color:'暖木棕', colorHex:'#a67c5b', food:'红油火锅', scene:'茶馆晒太阳', dir:'西南', tip:'松弛感是你的天赋，别浪费', eats:'火锅、串串、蹄花', season:'春秋', rent:'2500–5000/月', industry:'文创/互联网/消费', salary:'8k–18k', traffic:'地铁便利', localTip:'人民公园喝茶、玉林路小酒馆' },
+  { name:'重庆', en:'CHONGQING', coords:'29.56°N · 106.55°E', type:'新锐烟火', desc:'8D魔幻山城，热辣直给的江湖', v:{pace:0,energy:2,vibe:1,food:2,social:1,career:0,nature:0,luck:1}, color:'焦糖橘', colorHex:'#d97b4a', food:'九宫格火锅', scene:'江边夜景', dir:'西南', tip:'直来直去，也是一种好运', eats:'火锅、小面、烤鱼', season:'春秋', rent:'2000–4000/月', industry:'制造/消费/文旅', salary:'7k–15k', traffic:'轻轨魔幻但方便', localTip:'导航不一定准，问路更靠谱' },
+  { name:'长沙', en:'CHANGSHA', coords:'28.23°N · 112.94°E', type:'新锐烟火', desc:'不夜城，烟火气和快乐浓度都高', v:{pace:0,energy:2,vibe:1,food:2,social:2,career:0,nature:-1,luck:1}, color:'热烈红', colorHex:'#c94f3d', food:'臭豆腐+奶茶', scene:'五一广场夜逛', dir:'中南', tip:'快乐是你的开运密码', eats:'湘菜、小龙虾、奶茶', season:'春秋', rent:'2000–4000/月', industry:'文娱/消费/传媒', salary:'7k–15k', traffic:'地铁便利', localTip:'夜生活丰富，但别天天熬' },
+  { name:'西安', en:'XI’AN', coords:'34.34°N · 108.94°E', type:'新锐烟火', desc:'古都城墙下的碳水快乐', v:{pace:-1,energy:0,vibe:-2,food:1,social:1,career:0,nature:-1,luck:0}, color:'宫墙红', colorHex:'#9e3b32', food:'肉夹馍', scene:'城墙骑行', dir:'西北', tip:'历史感会给你稳稳的底气', eats:'肉夹馍、泡馍、面食', season:'春秋', rent:'1800–3500/月', industry:'文旅/硬科技/教育', salary:'6k–14k', traffic:'地铁便利', localTip:'回民街之外，本地小巷更香' },
+  { name:'武汉', en:'WUHAN', coords:'30.59°N · 114.30°E', type:'新锐烟火', desc:'江城的爽利与过早的烟火', v:{pace:1,energy:1,vibe:0,food:1,social:1,career:1,nature:0,luck:0}, color:'暖棕', colorHex:'#a67c5b', food:'热干面', scene:'江滩散步', dir:'华中', tip:'爽利一点，机会会更快靠近', eats:'热干面、豆皮、小龙虾', season:'春秋', rent:'2000–4000/月', industry:'光谷科技/教育/制造', salary:'7k–15k', traffic:'地铁发达', localTip:'过早要趁早，江滩夜景别错过' },
+  { name:'郑州', en:'ZHENGZHOU', coords:'34.75°N · 113.62°E', type:'新锐烟火', desc:'枢纽中心，踏实过日子的城市', v:{pace:0,energy:0,vibe:-1,food:1,social:1,career:1,nature:-2,luck:0}, color:'暖木棕', colorHex:'#a67c5b', food:'烩面', scene:'老城夜市', dir:'中原', tip:'踏实是你的底牌，别急', eats:'烩面、胡辣汤、烧烤', season:'春秋', rent:'1500–3000/月', industry:'物流/制造/商贸', salary:'6k–12k', traffic:'地铁+高铁枢纽', localTip:'交通方便，周末可去周边古都' },
+  { name:'大理', en:'DALI', coords:'25.61°N · 100.27°E', type:'山海慢活', desc:'苍山洱海，风花雪月的慢生活', v:{pace:-2,energy:-2,vibe:-1,food:-1,social:0,career:-2,nature:2,luck:1}, color:'海盐蓝', colorHex:'#7da7bd', food:'乳扇+米线', scene:'洱海骑行', dir:'西南', tip:'慢下来，风会替你带走焦虑', eats:'米线、乳扇、菌子', season:'四季', rent:'1500–3500/月', industry:'文旅/民宿/文创', salary:'4k–9k', traffic:'古城步行/骑行', localTip:'别只环海，去村里住几天' },
+  { name:'昆明', en:'KUNMING', coords:'25.04°N · 102.72°E', type:'山海慢活', desc:'四季如春，鲜花和阳光管够', v:{pace:-2,energy:-1,vibe:-1,food:-1,social:0,career:-1,nature:2,luck:1}, color:'奶油黄', colorHex:'#f2dfb2', food:'过桥米线', scene:'花市闲逛', dir:'西南', tip:'晒晒太阳，运气会慢慢亮起来', eats:'米线、菌子、鲜花饼', season:'四季', rent:'1800–3500/月', industry:'文旅/农业/康养', salary:'5k–10k', traffic:'地铁+公交', localTip:'斗南花市早上去最好' },
+  { name:'青岛', en:'QINGDAO', coords:'36.07°N · 120.38°E', type:'山海慢活', desc:'红瓦绿树，啤酒与海风', v:{pace:-1,energy:-1,vibe:-1,food:0,social:0,career:0,nature:2,luck:1}, color:'海盐蓝', colorHex:'#7da7bd', food:'海鲜+啤酒', scene:'海边散步', dir:'东方', tip:'海风会把你吹回自己', eats:'海鲜、啤酒、排骨饭', season:'夏/秋', rent:'2500–4500/月', industry:'文旅/制造/港口', salary:'6k–13k', traffic:'地铁便利', localTip:'老城区散步比景点更有味' },
+  { name:'厦门', en:'XIAMEN', coords:'24.48°N · 118.09°E', type:'山海慢活', desc:'海风、咖啡与文艺小店', v:{pace:-1,energy:-1,vibe:0,food:-1,social:0,career:-1,nature:2,luck:1}, color:'海盐白', colorHex:'#dfe8ec', food:'沙茶面', scene:'环岛路骑行', dir:'东南', tip:'温柔一点，也会被世界温柔对待', eats:'沙茶面、海蛎煎、咖啡', season:'春秋', rent:'3000–5500/月', industry:'文旅/文创/外贸', salary:'6k–12k', traffic:'公交/骑行方便', localTip:'避开游客街，去社区小店' },
+  { name:'三亚', en:'SANYA', coords:'18.25°N · 109.51°E', type:'山海慢活', desc:'阳光、海浪和彻底的松弛', v:{pace:-2,energy:-2,vibe:0,food:-1,social:0,career:-2,nature:2,luck:2}, color:'松石绿', colorHex:'#6fa391', food:'清补凉', scene:'海滩发呆', dir:'南方', tip:'允许自己什么都不做', eats:'海鲜、清补凉、椰子鸡', season:'冬/春', rent:'3000–6000/月', industry:'文旅/康养/免税', salary:'5k–10k', traffic:'公交/打车', localTip:'旺季贵，错峰体验更好' },
+  { name:'苏州', en:'SUZHOU', coords:'31.30°N · 120.58°E', type:'山海慢活', desc:'园林与水巷，温柔有分寸', v:{pace:-1,energy:-1,vibe:-2,food:-1,social:-1,career:0,nature:0,luck:1}, color:'松石绿', colorHex:'#6fa391', food:'苏式汤面', scene:'园林喝茶', dir:'东方', tip:'分寸感是你的保护色，也是魅力', eats:'苏面、糕团、湖鲜', season:'春秋', rent:'3000–5500/月', industry:'制造/外贸/文创', salary:'8k–16k', traffic:'地铁+高铁', localTip:'平江路之外，小巷更安静' },
+  { name:'南京', en:'NANJING', coords:'32.06°N · 118.80°E', type:'文艺硬核', desc:'六朝古都，梧桐与书卷气', v:{pace:-1,energy:0,vibe:-2,food:0,social:0,career:1,nature:0,luck:0}, color:'暖木棕', colorHex:'#a67c5b', food:'鸭血粉丝汤', scene:'梧桐道散步', dir:'东方', tip:'沉静一点，你的积累会说话', eats:'鸭血粉丝、盐水鸭、汤包', season:'春秋', rent:'3000–5500/月', industry:'教育/科技/文创', salary:'8k–16k', traffic:'地铁发达', localTip:'秋天梧桐最好看，但人多' },
+  { name:'宁波', en:'NINGBO', coords:'29.87°N · 121.55°E', type:'文艺硬核', desc:'港口城市的务实与书藏古今', v:{pace:0,energy:0,vibe:-1,food:0,social:-1,career:1,nature:0,luck:0}, color:'雾霾蓝', colorHex:'#6f8fa6', food:'海鲜年糕', scene:'老外滩散步', dir:'东方', tip:'务实会带你走得更远', eats:'海鲜、年糕、汤圆', season:'春秋', rent:'2500–4500/月', industry:'港口/制造/外贸', salary:'7k–15k', traffic:'地铁便利', localTip:'天一阁和老外滩值得慢慢逛' },
+  { name:'福州', en:'FUZHOU', coords:'26.07°N · 119.30°E', type:'文艺硬核', desc:'榕树下的温泉城，慢热有人情', v:{pace:-1,energy:-1,vibe:-1,food:0,social:0,career:0,nature:0,luck:1}, color:'松石绿', colorHex:'#6fa391', food:'鱼丸肉燕', scene:'温泉公园', dir:'东南', tip:'慢热的人，后劲很足', eats:'鱼丸、肉燕、佛跳墙', season:'秋冬', rent:'2000–4000/月', industry:'制造/外贸/文旅', salary:'6k–13k', traffic:'地铁便利', localTip:'三坊七巷之外，烟台山更有味' },
+  { name:'合肥', en:'HEFEI', coords:'31.82°N · 117.23°E', type:'文艺硬核', desc:'低调上进，科技与烟火并存', v:{pace:1,energy:0,vibe:-1,food:0,social:0,career:2,nature:-1,luck:0}, color:'雾霾蓝', colorHex:'#6f8fa6', food:'庐州烤鸭', scene:'天鹅湖边散步', dir:'中部', tip:'低调蓄力，也会一鸣惊人', eats:'烤鸭、小龙虾、徽菜', season:'春秋', rent:'1800–3500/月', industry:'科技/制造/新能源', salary:'7k–15k', traffic:'地铁便利', localTip:'发展快，生活成本相对友好' },
+  { name:'天津', en:'TIANJIN', coords:'39.13°N · 117.20°E', type:'文艺硬核', desc:'相声、煎饼和松弛的市井味', v:{pace:-1,energy:0,vibe:-2,food:0,social:1,career:0,nature:-1,luck:0}, color:'暖木棕', colorHex:'#a67c5b', food:'煎饼果子', scene:'海河散步', dir:'北方', tip:'幽默感是你最好的开运物', eats:'煎饼、狗不理、海鲜', season:'春秋', rent:'2000–4000/月', industry:'制造/港口/文创', salary:'6k–13k', traffic:'地铁便利', localTip:'海河夜景和五大道适合散步' },
+  { name:'哈尔滨', en:'HARBIN', coords:'45.80°N · 126.53°E', type:'文艺硬核', desc:'冰雪与欧陆风情，豪爽热乎', v:{pace:-1,energy:0,vibe:-1,food:1,social:1,career:-1,nature:0,luck:0}, color:'海盐白', colorHex:'#dfe8ec', food:'锅包肉', scene:'中央大街散步', dir:'北方', tip:'冷的地方，心要热一点', eats:'锅包肉、红肠、铁锅炖', season:'冬/夏', rent:'1500–3000/月', industry:'文旅/制造/食品', salary:'5k–11k', traffic:'地铁+公交', localTip:'冬天来才有冰雪灵魂' },
+  { name:'沈阳', en:'SHENYANG', coords:'41.80°N · 123.43°E', type:'文艺硬核', desc:'工业硬核与烧烤热情', v:{pace:-1,energy:1,vibe:-1,food:1,social:2,career:0,nature:-2,luck:0}, color:'热烈红', colorHex:'#c94f3d', food:'烧烤+鸡架', scene:'中街夜逛', dir:'东北', tip:'热情一点，好运会主动找你', eats:'烧烤、鸡架、锅包肉', season:'夏/秋', rent:'1500–3000/月', industry:'制造/文旅/消费', salary:'5k–11k', traffic:'地铁便利', localTip:'沈阳烧烤得配老雪' }
+];
+
+/* ================= 逻辑 ================= */
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let dimScores = {};
+const $ = s => document.querySelector(s);
+
+function initCityScroll() {
+  const el = $('#cityScroll');
+  el.innerHTML = CITIES.map(c => `<div class="city-pill"><b>${c.name}</b><small>${c.type}</small></div>`).join('');
+}
+
+let coordIdx = 0;
+function rotateCoord() {
+  const c = CITIES[coordIdx % CITIES.length];
+  $('#coordCoords').textContent = c.coords;
+  $('#coordType').textContent = c.type;
+  $('#coordCity').textContent = `${c.name} ${c.en}`;
+  $('#coordDesc').textContent = c.desc;
+  coordIdx++;
+}
+setInterval(rotateCoord, 2600);
+
+function startQuiz() {
+  $('#landing').classList.add('hide');
+  $('#quiz').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+$('#startBtnTop').onclick = startQuiz;
+$('#startBtn').onclick = startQuiz;
+
+function renderQ() {
+  const q = QUESTIONS[current];
+  const dim = DIMS.find(d => d.id === q.d);
+  $('#quizDimInfo').textContent = `维度 · ${dim.name}`;
+  $('#dimTitle').textContent = dim.name;
+  $('#dimHint').textContent = dim.hint;
+  $('#quizCount').textContent = `${String(current+1).padStart(2,'0')} / ${QUESTIONS.length}`;
+  $('#qNo').textContent = `QUESTION ${String(current+1).padStart(2,'0')}`;
+  $('#qText').textContent = q.q;
+  $('#progressBar').style.width = `${((current) / QUESTIONS.length) * 100}%`;
+
+  const box = $('#options');
+  const letters = ['A','B','C','D'];
+  box.innerHTML = q.o.map((opt, i) => `
+    <div class="opt ${answers[current] === i ? 'selected' : ''}" data-i="${i}">
+      <div class="key">${letters[i]}</div>
+      <div class="txt">${opt[0]}</div>
+    </div>
+  `).join('');
+  box.querySelectorAll('.opt').forEach(el => {
+    el.onclick = () => selectOpt(+el.dataset.i);
+  });
+
+  $('#prevBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+  $('#nextBtn').disabled = answers[current] === null;
+  $('#nextBtn').textContent = current === QUESTIONS.length - 1 ? '查看开运报告' : '下一题';
+}
+
+function selectOpt(i) {
+  answers[current] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  $('#nextBtn').disabled = false;
+}
+
+$('#prevBtn').onclick = () => {
+  if (current > 0) { current--; renderQ(); }
+};
+
+$('#nextBtn').onclick = () => {
+  if (answers[current] === null) return;
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQ();
+  } else {
+    finishQuiz();
+  }
+};
+
+document.addEventListener('keydown', e => {
+  if ($('#quiz').classList.contains('hide')) return;
+  const map = { a:0, b:1, c:2, d:3, A:0, B:1, C:2, D:3 };
+  if (e.key === 'ArrowLeft') { $('#prevBtn').click(); return; }
+  if (e.key === 'ArrowRight') { if(!$('#nextBtn').disabled) $('#nextBtn').click(); return; }
+  if (map[e.key] !== undefined) {
+    selectOpt(map[e.key]);
+  }
+});
+
+function finishQuiz() {
+  dimScores = {};
+  DIMS.forEach(d => dimScores[d.id] = 0);
+
+  QUESTIONS.forEach((q, qi) => {
+    const opt = q.o[answers[qi]];
+    dimScores[q.d] += opt[1];
+  });
+
+  const maxAbs = 6;
+  const normDim = {};
+  DIMS.forEach(d => {
+    const v = Math.max(-maxAbs, Math.min(maxAbs, dimScores[d.id]));
+    normDim[d.id] = v;
+  });
+
+  const scored = CITIES.map(c => {
+    let score = 0;
+    let count = 0;
+    DIMS.forEach(d => {
+      const w = d.id === 'luck' ? 0.8 : 1;
+      score += (c.v[d.id] || 0) * normDim[d.id] * w;
+      count += Math.abs(normDim[d.id]) * w;
+    });
+    const fit = Math.round(60 + (score / (count || 1)) * 35);
+    return { ...c, score, fit: Math.max(61, Math.min(98, fit)) };
+  }).sort((a,b) => b.score - a.score);
+
+  const top = scored[0];
+
+  const colorMap = [
+    { name:'焦糖橘', hex:'#d97b4a', tip:'温暖、行动力、聚人气' },
+    { name:'松石绿', hex:'#6fa391', tip:'平衡、修复、慢慢来' },
+    { name:'海盐蓝', hex:'#7da7bd', tip:'清爽、边界、松弛' },
+    { name:'奶油黄', hex:'#f2dfb2', tip:'明亮、温和、好人缘' },
+    { name:'雾霾蓝', hex:'#6f8fa6', tip:'冷静、专注、专业感' },
+    { name:'暖木棕', hex:'#a67c5b', tip:'踏实、质感、安全感' },
+    { name:'宫墙红', hex:'#9e3b32', tip:'底气、传统、热情' },
+    { name:'海盐白', hex:'#dfe8ec', tip:'留白、重启、轻盈' }
+  ];
+  const colorPick = colorMap[(Math.abs(dimScores.luck) + Math.abs(dimScores.energy)) % colorMap.length];
+
+  const bodyMap = [
+    { key:'都市冲刺体', cond: dimScores.pace >= 1 && dimScores.career >= 1 },
+    { key:'烟火聚能体', cond: dimScores.food >= 1 && dimScores.social >= 1 },
+    { key:'山海充能体', cond: dimScores.nature <= -1 && dimScores.pace <= 0 },
+    { key:'古镇养气体', cond: dimScores.vibe <= -1 && dimScores.pace <= -1 },
+    { key:'文艺慢热体', cond: dimScores.vibe <= 0 && dimScores.social <= 0 }
+  ];
+  let body = '平衡探索体';
+  for (const b of bodyMap) { if (b.cond) { body = b.key; break; } }
+
+  renderResult(top, scored, normDim, colorPick, body);
+}
+
+function renderResult(top, scored, normDim, colorPick, body) {
+  $('#landing').classList.add('hide');
+  $('#quiz').classList.add('hide');
+  $('#result').classList.remove('hide');
+  window.scrollTo(0,0);
+
+  $('#resCity').textContent = `${top.name} ${top.en}`;
+  $('#resTagline').textContent = top.desc;
+  $('#resFit').textContent = `${top.fit}%`;
+  $('#resBody').textContent = body;
+  $('#resColor').textContent = colorPick.name;
+
+  const top6 = scored.slice(0, 6);
+  $('#rankList').innerHTML = top6.map((c, i) => `
+    <div class="rank-row">
+      <div class="name">${i+1}. ${c.name}</div>
+      <div class="bar"><i style="width:${c.fit}%"></i></div>
+      <div class="pct">${c.fit}%</div>
+    </div>
+  `).join('');
+
+  $('#allRankList').innerHTML = scored.map((c, i) => `
+    <div class="rank-row">
+      <div class="name">${i+1}. ${c.name}</div>
+      <div class="bar"><i style="width:${c.fit}%"></i></div>
+      <div class="pct">${c.fit}%</div>
+    </div>
+  `).join('');
+
+  $('#swatches').innerHTML = `
+    <div class="swatch" style="background:${colorPick.hex}"></div>
+    <div class="swatch" style="background:${top.colorHex}"></div>
+    <div class="swatch" style="background:#f2dfb2"></div>
+    <div class="swatch" style="background:#dfe8ec"></div>
+  `;
+  $('#luckyFood').textContent = top.food;
+  $('#luckyScene').textContent = top.scene;
+  $('#luckyDirection').textContent = top.dir;
+  $('#luckyTip').textContent = top.tip;
+
+  $('#guideList').innerHTML = `
+    <li><b>必吃</b><span>${top.eats}</span></li>
+    <li><b>最佳时节</b><span>${top.season}</span></li>
+    <li><b>租房参考</b><span>${top.rent}</span></li>
+    <li><b>优势产业</b><span>${top.industry}</span></li>
+    <li><b>薪资参考</b><span>${top.salary}</span></li>
+    <li><b>交通</b><span>${top.traffic}</span></li>
+    <li><b>本地贴士</b><span>${top.localTip}</span></li>
+  `;
+
+  renderMoneyAdvice();
+  drawRadar(normDim);
+}
+
+function renderMoneyAdvice() {
+  const c = dimScores.career || 0;
+  const p = dimScores.pace || 0;
+  const s = dimScores.social || 0;
+  const l = dimScores.luck || 0;
+
+  let lead = '你的搞钱关键词是：稳住节奏，小步快跑。';
+  let dir = '技能变现 / 副业试水';
+  let risk = '别同时铺太多摊子';
+  let action = '先跑通小闭环';
+
+  if (c >= 2 && p >= 1) {
+    lead = '2027 适合你主动出击：选一个能放大你专业能力的赛道，集中火力打出代表作。';
+    dir = '主业进阶 / 高价值项目';
+    risk = '别用体力勤奋代替策略思考';
+    action = '聚焦一个核心目标';
+  } else if (c >= 1 && s >= 1) {
+    lead = '2027 的搞钱机会更多来自“人”：合作、介绍、社群与资源链接，会比单打独斗更有效。';
+    dir = '合作分成 / 资源撮合';
+    risk = '别碍于面子接下不清晰的合作';
+    action = '主动链接 3 个关键人';
+  } else if (p <= -1 && c <= 0) {
+    lead = '2027 不必逼自己硬冲，先把手上的生活过稳，再用兴趣和轻量副业慢慢积累。';
+    dir = '轻量副业 / 内容或手作';
+    risk = '别被“暴富焦虑”带着乱投钱';
+    action = '每月存下一笔小钱';
+  } else if (l >= 1) {
+    lead = '2027 你更容易在“对的环境、对的氛围”里遇到机会，换城市、换圈子会带来新的财运线索。';
+    dir = '换环境 / 新圈层机会';
+    risk = '别只看机会大小，要看是否适合自己';
+    action = '多去线下见人';
+  } else {
+    lead = '2027 适合稳扎稳打：把一项能长期复利的技能磨深，收入会跟着能力慢慢抬升。';
+    dir = '深耕技能 / 稳定积累';
+    risk = '别频繁换方向，反复从零开始';
+    action = '持续做满 6 个月';
+  }
+
+  $('#moneyLead').textContent = lead;
+  $('#moneyDir').textContent = dir;
+  $('#moneyRisk').textContent = risk;
+  $('#moneyAction').textContent = action;
+}
+
+function drawRadar(normDim) {
+  const canvas = document.getElementById('radar');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const cx = W/2, cy = H/2, R = 200;
+  const n = DIMS.length;
+  const maxV = 6;
+
+  ctx.strokeStyle = '#e5ded2';
+  ctx.lineWidth = 2;
+  for (let ring = 1; ring <= 4; ring++) {
+    const r = R * ring / 4;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const ang = -Math.PI/2 + i * 2 * Math.PI / n;
+      const x = cx + Math.cos(ang) * r;
+      const y = cy + Math.sin(ang) * r;
+      i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = '#7a7266';
+  ctx.font = '24px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i < n; i++) {
+    const ang = -Math.PI/2 + i * 2 * Math.PI / n;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
+    ctx.stroke();
+    const lx = cx + Math.cos(ang) * (R + 34);
+    const ly = cy + Math.sin(ang) * (R + 26);
+    ctx.fillText(DIMS[i].name, lx, ly);
+  }
+
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const d = DIMS[i];
+    const v = Math.max(-maxV, Math.min(maxV, normDim[d.id] || 0));
+    const ratio = 0.35 + (v + maxV) / (2*maxV) * 0.65;
+    const r = R * ratio;
+    const ang = -Math.PI/2 + i * 2 * Math.PI / n;
+    const x = cx + Math.cos(ang) * r;
+    const y = cy + Math.sin(ang) * r;
+    i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(200,85,61,.22)';
+  ctx.fill();
+  ctx.strokeStyle = '#c8553d';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  for (let i = 0; i < n; i++) {
+    const d = DIMS[i];
+    const v = Math.max(-maxV, Math.min(maxV, normDim[d.id] || 0));
+    const ratio = 0.35 + (v + maxV) / (2*maxV) * 0.65;
+    const r = R * ratio;
+    const ang = -Math.PI/2 + i * 2 * Math.PI / n;
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(ang)*r, cy + Math.sin(ang)*r, 6, 0, Math.PI*2);
+    ctx.fillStyle = '#c8553d';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
+
+/* ================= 保存长图 ================= */
+$('#saveBtn').onclick = async function() {
+  const btn = this;
+  btn.textContent = '正在生成长图...';
+  btn.disabled = true;
+
+  try {
+    if (typeof html2canvas === 'undefined') {
+      await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+    }
+    const target = document.getElementById('captureArea');
+    const canvas = await html2canvas(target, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#f6f2eb',
+      windowWidth: document.documentElement.scrollWidth,
+      windowHeight: document.documentElement.scrollHeight
+    });
+
+    const dataUrl = canvas.toDataURL('image/png');
+    const img = document.getElementById('saveImg');
+    img.src = dataUrl;
+    document.getElementById('saveMask').classList.remove('hide');
+    document.getElementById('saveTip').textContent = '长按图片保存到相册；电脑端可右键图片另存为';
+
+    // 尝试自动触发下载
+    try {
+      const link = document.createElement('a');
+      link.download = '2026开运城市登机牌.png';
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (e) {}
+  } catch (err) {
+    alert('长图生成失败，请直接对当前页面截图保存');
+  } finally {
+    btn.textContent = '保存登机牌长图';
+    btn.disabled = false;
+  }
+};
+
+$('#saveClose').onclick = () => {
+  document.getElementById('saveMask').classList.add('hide');
+};
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+$('#restartBtn').onclick = () => {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  $('#result').classList.add('hide');
+  $('#landing').classList.remove('hide');
+  window.scrollTo(0,0);
+};
+
+initCityScroll();
+rotateCoord();
+</script>
+</body>
+</html>
